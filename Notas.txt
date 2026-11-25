@@ -1,0 +1,24 @@
+
+
+Usuarios
+1. Correo (PK)
+2. Nombre
+3. Contraseña
+4. Tipo
+
+Tabla Venta
+1. ID interno (PK)
+2. Correo (vendedor)
+3. Descripción
+4. Imagen del prod
+5. Precio propuesto
+6. Nombre
+
+Productos
+1. ID (PK)
+2. Nombre
+3. Descripción
+4. Precio
+5. Imagen
+
+

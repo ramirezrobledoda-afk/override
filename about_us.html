@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+		<!-- 5°A Programación | 27/10/26 
+	 	Dante Yael Piña Hernández
+		Diego Antonio Ramírez Robledo-->
+	
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mercadito Devs: Sobre Nosotros</title>
+
+	<link rel="stylesheet" href="styles_mercdevs.css"> <!--Link al archivo de estilos-->
+</head>
+
+<body>
+	<header>
+		<div class="columnContainer">
+			<img src="mercaditodevs.png" alt="img_mercaditodevs" style="width:75%">
+			<h1 class="boldBlack">Mercadito Devs</h1>
+			<p class="subWhite">Eventualmente nos daremos cuenta</p>
+		</div>
+	</header>
+
+	<main>
+		<div class="container">
+			<div class="columnContainer">
+				<img src="https://i.imgur.com/sDKJD0h.png" style="width: 50%;">
+				<h3 class="boldBlack">Straysprout</h3>
+				<q class="codetype">( ´･･)ﾉ(._.`)</q>
+				
+				<details>
+					<summary class="watertype">Más sobre el desarroalldor</summary>
+					<div class="container" style="width: 80%">
+						<p class="boldBlack" style="text-justify: auto;">
+							Trope ᓚᘏᗢ
+						</p>
+					</div>
+					
+				</details>
+			</div>
+
+			<div class="columnContainer">
+				<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYvILRyTHsrv03Y3qQtFBlXWle9n7eXVWMjscmDgvi9g&s=10" style="width: 50%;">
+				<h3 class="boldBlack">Dieguito Madafaka</h3>
+				<q class="codetype">Al final todo estará bien y si no está bien no llegamos a la final - Pelusa Caligari</q>
+
+				<details>
+					<summary class="watertype">Más sobre el desarrollador</summary>
+					
+					<div class="container" style="width: 80%">
+						<p class= "boldBlack" style="text-justify: auto;">Soy Diego, me gusta el fnaf y el fornai, puedes intuir que estuve
+							en extasis este mes que estuvieron colaborando, besitos a todos
+						</p>
+					</div>
+				</details>
+			</div>
+		</div>
+
+		<div class="simon" style="width: 80%;">
+			<h2 class="boldBlack">Nuestros proyectos</h2>
+		</div>
+		
+		<div class="container">
+			<section id="payment_method">
+				<h4 class="boldBlack">Seleccione una forma de pago</h4>
+				<div>
+					<fieldset class="codetype">
+						<legend class="boldBlack;">Forma de pago</legend>
+
+						<input type="radio" name="payment_method" id="VISA" value="VISA" checked>
+							<label for="VISA">VISA</label>
+						<input type="radio" name="payment_method" id="MasterCard" value="MasterCard">
+							<label for="MasterCard">MasterCard</label>
+						<input type="radio" name="payment_method" id="PayPal" value="PayPal">
+							<label for="PayPal">PayPal</label>
+						<input type="radio" name="payment_method" id="OxxoPay" value="OxxoPay">
+							<label for="OxxoPay">OxxoPay</label>
+					</fieldset>
+					
+					<fieldset class="codetype">
+						<legend>Información de la tarjeta</legend>
+
+							<label for="card_number">Número de Tarjeta</label><br>
+						<input type="number" id="card_number" placeholder="Número de Tarjeta" style="width: 80%;"><br><br>
+							<label for="card_expiration">Fecha de Vencimiento</label><br>
+						<input type="date" id="card_expiration" style="width: 80%;"><br><br>
+							<label for="card_cvv">CVV</label><br> <!--PIN-->
+						<input type="password" id="card_cvv" placeholder="CVV" style="width: 80%;">
+					</fieldset>
+
+				</div>
+			</section>
+
+			<section id="billing-adresss">
+				<h4 class="boldBlack">Ingrese los datos de su dirección de facturación</h4>
+				<div class="boldBlack">
+
+						<label for="text">Dirección de Facturación</label><br>
+					<input type="text" placeholder="Calle Super Mario Bros 125A, Col. Nintendo" style="width: 80%;">
+					<br><br>
+
+						<label for="text">Nombre completo</label><br>
+					<input type="text" placeholder="Kennedy Leon" style="width: 80%;">
+					<br><br>
+
+						<label for="email">Correo Electronico</label><br>
+					<input type="email" placeholder="linkythewarrior@gmail.com" style="width: 80%;">
+					<br><br> 
+
+						<label for="tel">Número de Telefono</label><br>
+					<input type="tel" placeholder="01-888-FAZ-FAZBEAR" style="width: 80%;">
+					<br><br>
+
+					<input type="submit" value="Enviar" style="background-color: #e9d14c;" class="watertype">
+				</div>
+			</div>
+			
+		</section>
+
+	</main>
+
+	<footer style="background-color: var(--sunset); padding: 1.5%;">
+		<address class="codetype" style="text-align: right;">
+			Creado por <a class="watertype">Mercadito Devs</a>.<br>
+			Desarrollanding <br>
+			Mercadito Devs™ 2026
+		</address>
+	</footer>
+
+</body>
+
+</html>

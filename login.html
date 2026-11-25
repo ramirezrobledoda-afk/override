@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+		<!-- 5°A Programación | 19/11/26 
+	 	Dante Yael Piña Hernández
+		Diego Antonio Ramírez Robledo-->
+	
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Override: Login</title>
+
+	<link rel="stylesheet" href="styles.css"> <!--Link al archivo de estilos-->
+</head>
+
+<body>
+	<header>
+		<div class="topfrontBox">
+			<figure>
+				<img src="https://cdn2.unrealengine.com/cdn-uploader-FNBR_42-00_C7S4_GlitchCartridge_ASpot_Foreground_-1096x384-e684a0d1.png" alt="img_OverrideLogo" style="width:100%">
+			</figure>
+			<h1 class="boldBlack">Tu mejor tienda de videojuegos</h1>
+		</div>
+	</header>
+    <hr style="visibility: hidden;">
+	<main>
+		<div class="topfrontBox">
+			<h1 class="boldBlack">¡Bienvenido a Override!</h1>
+		</div>
+
+		<div>
+			<fieldset style="display: flex; flex-direction: column; align-items: center; border: 0 none;">
+				<legend class="codetype">Ingresar</legend>
+				<label for="btn_login">Ingresa con tu cuenta</label><br>
+				<button id="btn_login" aria-label="" style="width: 100px; background-color: #bb6cd3;"><span class="watertype">LOG IN</span><span class="spinner" aria-hidden="true"></span></button><br><br>
+				
+				<label id="lbl_logup" for="btn_logup">¿Eres nuevo? ¡Crea una cuenta!</label><br>
+				<button id="btn_logup" aria-label="" style="width: 100px; background-color: #bb6cd3;"><span class="watertype">LOG UP</span><span class="spinner" aria-hidden="true"></span></button>
+				
+			</fieldset>
+		</div>
+
+		<!-- LOGs -->
+		<div>
+			<form id="form_login" action="procesar.php" method="POST" class="hide_me" disabled>
+				
+				<h2 class="boldBlack">Iniciar Sesión</h2>
+				<input type="hidden" name="accion" value="login">
+
+				<label for="usuario">Correo electrónico</label>
+				<input type="email" id="usuario" name="correo" required style="margin: 1.5%;">
+
+				<label for="password">Contraseña</label>
+				<input type="password" id="password" name="password" required style="margin: 1.5%;">
+
+				<button type="submit" id="enviar" name="enviar" style="margin: 10px;">Iniciar Sesión</button>
+			</form>
+
+			<form id="form_logup" action="procesar.php" method="POST" class="hide_me" disabled>
+
+				<h2 class="boldBlack">Crear una cuenta</h2>
+				<input type="hidden" name="accion" value="registro">
+
+				<label for="nombre_logup">Nombre</label>
+				<input type="text" id="nombre_logup" name="nombre_logup" required title="Recuerda que este debe ser tu nombre real">
+
+				<label for="correo_logup">Correo electrónico</label>
+				<input type="email" id="correo_logup" name="correo_logup" required title="Verifica que tu dirección de correo sea legítima para mantener el acceso de tu cuenta">
+
+				<label for="pass_logup">Contraseña</label>
+				<input type="password" id="pass_logup" name="pass_logup" required title="Tu contraseña debe contener mínimo 10 caracteres, un signo y un número">
+
+				<button type="submit" id="enviar_logup" name="enviar_logup">Registrarme</button>
+				<br>
+			</form>
+		</div>
+	</main>
+
+	<footer style="background-color: #e9d14c; padding: 1.5%; display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+		<img src="mercaditodevs.png" alt="img_mercaditodevs" style="width:7.5%">
+		<address class="codetype" style="text-align: right;">
+			Creado por <a class="watertype">Mercadito Devs</a>.<br>
+			Tu mejor tienda de videojuegos <br>
+			<a class="watertype" href="index.html">Volver al inicio</a><br>
+			Mercadito Devs™
+		</address>
+	</footer>
+</body>
+<script src="login.js"></script>
+</html>

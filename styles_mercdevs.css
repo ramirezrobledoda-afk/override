@@ -1,0 +1,135 @@
+		:root{
+			--freeze: #2244a1e0;
+			--bluetaro: #5190e2e0;
+			--sunset: #e0834e;
+			--gerard: #fc9b7ee0;
+			--maicra: rgb(81,107,120);
+			--icefreeze: #748dd18f;
+		}
+		
+		/* Elementos por defecto */
+		body {
+			background-image: url('https://i.pinimg.com/videos/thumbnails/originals/c0/98/ac/c098acd381b3217dbf94e941d56a479d.0000000.jpg');
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			background-attachment: fixed;
+			min-height: 100vh;
+			margin: 0;
+		}
+		
+		section{
+			padding: 1%;
+		}
+
+		h1{
+			size: 10px;
+		}
+		
+		div{
+			width: 400px;
+			background-color: #fff9e3e3;
+			padding: 2%;
+			border-radius: 5px;
+			margin: 20px auto;
+		}
+
+		mark{
+			color: azure;
+			background-color: rgb(168, 41, 194);
+			padding: 2px 4px;
+		}
+
+		input{
+			background-color: #fff9e3c0;
+			padding: 2%;;
+		}	
+
+		/* Contenedores personalizados */
+
+		.topfrontBox{
+			width: 700px;
+			background-color: var(--minion);
+			padding: 2%;
+			border-radius: 5px;
+			margin: auto;
+			align-items: center;
+			flex-direction: column;
+		}
+
+		.simon{
+			background-color: var(--bluetaro);
+			border-color: var(--freeze);
+			border-style: solid;
+			padding: 1%;
+			border-radius: 10px;
+			margin: 20px auto;
+		}
+
+		.container{
+			display: flex;
+			width: 1000px;
+			background-color: var(--icefreeze);
+			/*border: 8px solid var(--freeze);*/
+			padding: 2%;
+			border-radius: 5px;
+			margin: 20px auto;
+		}
+
+		.columnContainer{
+			display: flex;
+			background-color: var(--bluetaro);
+			padding: 2%;
+			border-radius: 5px;
+			flex-direction: column;
+			margin: auto;
+			align-items: center;
+		}
+
+		@media screen and (max-width: 600px) {
+			.container {
+				flex-direction: column;
+			}
+		}	
+		
+		/* Fonts */
+
+		.boldBlack{
+			font-family: Verdana, sans-serif;
+			text-align: center;
+			color: var(--batman);
+		}
+
+		.subWhite{
+			font-family: Tahoma, sans-serif;
+			text-align: center;
+			color: snow;
+		}
+
+		.codetype {
+			font-family: 'Courier New', Courier, monospace;
+			font-size: 16px;
+			color: var(--batman);
+			text-align: center;
+		}
+
+		.watertype{
+			font-family: 'Courier New', Courier, monospace;
+			text-decoration: double;
+			text-align: center;
+			font-weight: bold;
+			color:var(--batman);
+		}
+			.watertype:hover{
+				color:aqua;
+			}
+
+		.sunset{
+			font-family: 'Times New Roman', Times, serif;
+			text-decoration: wavy;
+			text-align: center;
+			color: var(--gerard);
+		}
+			.sunset:hover{
+				color: coral;
+			}
