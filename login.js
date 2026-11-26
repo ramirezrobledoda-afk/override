@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (resultado.exito) {
                     alert('resultado es exitoso');
-                    window.location.href = 'index.html'; 
+                    window.location.href = 'index.php'; 
                 } else {
                     alert(resultado.mensaje); // como "cuenta ya registrada"
                 }

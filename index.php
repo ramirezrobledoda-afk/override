@@ -39,11 +39,12 @@ if (!isset($_SESSION['correo'])) {
 			<button type="button" onclick="window.location.href='logout.php'">Cerrar Sesión</button>
     	</div><br>
 
-		<nav style="background-color: var(--minion);">
-			<ul>
-				<li><a class="selected" href="index.php">Inicio</a></li>
+		<nav class="navHam">
+			<button type="button" class="hamburger" id="btn_hamMenu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+			<ul class="navlinks_Ham" id="navlinks_Ham">
+				<li><a class="unselected" href="index.php">Inicio</a></li>
 				<li><a class="unselected" href="comprar.php">Comprar</a></li>
-				<li><a class="unselected" href="vender.php">Vender</a></li>
+				<li><a class="selected" href="vender.php">Vender</a></li>
 			</ul>
 		</nav>
 
