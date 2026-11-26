@@ -8,7 +8,7 @@ if (!isset($_SESSION['correo'])) {
 }
 
 if($_SESSION['tipo']==='admin'){
-	header("Location: index.php"); //cambiar al archivo de admins cuando exista
+	header("Location: admin.php"); //cambiar al archivo de admins cuando exista
     exit;
 }
 ?>
@@ -67,20 +67,26 @@ if($_SESSION['tipo']==='admin'){
 		</div>
 
 		<div>
-			<fieldset style="border: none;">
-				<legend class="boldBlack">Datos sobre tu producto</legend>
-				<label for="txtIn_prodName">Nombre del producto</label><br>
-				<input type="text" id="txtIn_prodName" placeholder="Nintendo 3Ds Usada"><br><br>
-				
-				<label for="txaIn_prodDesc">Descripción de tu producto</label><br>
-				<textarea id="txaIn_prodDesc" placeholder="Semi-nuevo, con todos los componentes originales..." style="resize: none; width: 70%;"></textarea><br><br>
+			<form id="form_vender" action="procesar.php" method="POST" enctype="multipart/form-data">
+				<input type="hidden" name="accion" value="vender">
 
-				<label for="txtIn_prodName">Ponle Precio</label><br>
-				<input type="number" id="txtIn_prodName"  min="0" step="0.01" placeholder="67.00"><br><br>
+				<fieldset style="border: none;">
+					<legend class="boldBlack">Datos sobre tu producto</legend>
+					<label for="txtIn_prodName">Nombre del producto</label><br>
+					<input type="text" id="txtIn_prodName" name="nombre_prod" placeholder="Nintendo 3Ds Usada" required><br><br>
+					
+					<label for="txaIn_prodDesc">Descripción de tu producto</label><br>
+					<textarea id="txaIn_prodDesc" name="desc_prod" placeholder="Semi-nuevo, con todos los componentes originales..." style="resize: none; width: 70%;" required></textarea><br><br>
 
-				<label for="txtIn_prodName">Imagen del Producto</label><br>
-				<input type="file" accept="image/*"><br><br>
-			</fieldset>
+					<label for="numIn_prodPrice">Ponle Precio</label><br>
+					<input type="number" id="numIn_prodPrice" name="precio_prod" min="1" step="0.01" placeholder="67.00" required><br><br>
+
+					<label for="fileIn_prodImg">Imagen del Producto</label><br>
+					<input type="file" id="fileIn_prodImg" name="img_prod" accept="image/*"><br><br>
+
+					<button type="submit" id="btn_vender">Enviar Solicitud</button>
+				</fieldset>
+			</form>
 		</div>
 	</main>
 
@@ -103,6 +109,34 @@ if($_SESSION['tipo']==='admin'){
 
 			btn_hamburger.setAttribute("aria-expanded", isOpen);
 			btn_hamburger.textContent = isOpen ? "X" : "☰";
+		});
+	</script>
+
+	<script>
+		const formVender = document.getElementById('form_vender');
+		const btnVender = document.getElementById('btn_vender');
+
+		formVender.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			btnVender.disabled = true;
+			btnVender.textContent = 'Enviando...';
+
+			const datos = new FormData(formVender);
+
+			try {
+				const resp = await fetch('procesar.php', { method: 'POST', body: datos });
+				const res = await resp.json();
+
+				alert(res.mensaje);
+				if (res.exito) {
+					formVender.reset();
+				}
+			} catch (err) {
+				alert('Error al conectar con el servidor.');
+			} finally {
+				btnVender.disabled = false;
+				btnVender.textContent = 'Enviar Solicitud';
+			}
 		});
 	</script>
 </body>

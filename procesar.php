@@ -99,6 +99,69 @@ if ($accion === 'registro') {
     exit;
 }
 
+// Vender (Nueva solicitud de venta)
+if ($accion === 'vender') {
+    if (!isset($_SESSION['correo'])) {
+        echo json_encode(['exito' => false, 'mensaje' => 'Debes iniciar sesión para vender.']);
+        exit;
+    }
+
+    $correo      = $_SESSION['correo'];
+    $nombre      = htmlspecialchars(trim($_POST['nombre_prod'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $descripcion = htmlspecialchars(trim($_POST['desc_prod'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $precio      = trim($_POST['precio_prod'] ?? '');
+    $rutaImagen  = '';
+
+    if (empty($nombre) || empty($descripcion) || !is_numeric($precio) || $precio <= 0) {
+        echo json_encode(['exito' => false, 'mensaje' => 'Por favor llena todos los campos con un precio válido.']);
+        exit;
+    }
+
+    // Procesar imagen subida si existe
+    if (isset($_FILES['img_prod']) && $_FILES['img_prod']['error'] === UPLOAD_ERR_OK) {
+        $carpetaDestino = 'uploads/';
+        if (!is_dir($carpetaDestino)) {
+            mkdir($carpetaDestino, 0755, true);
+        }
+
+        $ext = strtolower(pathinfo($_FILES['img_prod']['name'], PATHINFO_EXTENSION));
+        $permitidas = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+
+        if (!in_array($ext, $permitidas)) {
+            echo json_encode(['exito' => false, 'mensaje' => 'Formato de imagen no válido (usa JPG, PNG o WEBP).']);
+            exit;
+        }
+
+        $nombreArchivo = uniqid('prod_') . '.' . $ext;
+        $rutaCompleta  = $carpetaDestino . $nombreArchivo;
+
+        if (move_uploaded_file($_FILES['img_prod']['tmp_name'], $rutaCompleta)) {
+            $rutaImagen = $rutaCompleta;
+        }
+    }
+
+    try {
+        $sql = "INSERT INTO venta (correo, descripcion, precio_propuesto, img, nombre) 
+                VALUES (:correo, :descripcion, :precio, :img, :nombre)";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([
+            ':correo'      => $correo,
+            ':descripcion' => $descripcion,
+            ':precio'      => $precio,
+            ':img'         => $rutaImagen,
+            ':nombre'      => $nombre
+        ]);
+
+        echo json_encode([
+            'exito'   => true,
+            'mensaje' => '¡Solicitud enviada con éxito! Dirigete a una sucursal y tu producto sera revisado.'
+        ]);
+    } catch (\PDOException $e) {
+        echo json_encode(['exito' => false, 'mensaje' => 'Error al guardar la solicitud en la base de datos.']);
+    }
+    exit;
+}
+
 // Si no llegó ninguna acción válida
 echo json_encode(['exito' => false, 'mensaje' => 'Acción no reconocida.']);
 ?>

@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (resultado.exito) {
                 alert(`Has iniciado Sesión con exito`);
-                window.location.href = (resultado.tipo === 'usuario') ? 'index.php' : 'index.php'; // El segundo index cambiarlo al archivo de admins
+                window.location.href = (resultado.tipo === 'usuario') ? 'index.php' : 'admin.php'; // El segundo index cambiarlo al archivo de admins
             } else {
                 alert(resultado.mensaje);
             }

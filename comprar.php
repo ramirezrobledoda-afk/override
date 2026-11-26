@@ -7,7 +7,7 @@ if (!isset($_SESSION['correo'])) {
 }
 
 if($_SESSION['tipo']==='admin'){
-	header("Location: index.php"); // Cambiar al archivo de admins cuando exista
+	header("Location: admin.php"); // Cambiar al archivo de admins cuando exista
     exit;
 }
 ?>

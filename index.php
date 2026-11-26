@@ -6,6 +6,13 @@ if (!isset($_SESSION['correo'])) {
     header("Location: login.html");
     exit;
 }
+
+if($_SESSION['tipo']==='admin'){
+	header("Location: admin.php"); // Cambiar al archivo de admins cuando exista
+    exit;
+}
+?>
+
 ?>
 
 <!DOCTYPE html>
