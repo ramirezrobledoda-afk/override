@@ -278,7 +278,7 @@ color: blueviolet;
 /*MENÚ HAM*/
 .navHam {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   background-color: var(--minion);
   color: var(--batman);
@@ -288,9 +288,12 @@ color: blueviolet;
 
 .navlinks_Ham {
   display: flex;
+  justify-content: center;
+  align-items: center;
   list-style: none;
+  width: auto;
   gap: 20px;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
 }
 
@@ -304,8 +307,14 @@ color: blueviolet;
 }
 
 @media (max-width: 768px) {
+  .navHam {
+    justify-content: space-between;
+  }
+
   .hamburger {
-	display: block;
+    display: block;
+    width: auto;
+    margin-bottom: 0;
   }
 
   .navlinks_Ham {

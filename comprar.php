@@ -153,6 +153,18 @@ try {
 			Mercadito Devs™
 		</address>
 	</footer>
+	
+	<script>
+		const btn_hamburger = document.getElementById("btn_hamMenu");
+		const navlinks = document.getElementById("navlinks_Ham");
 
+		btn_hamburger.addEventListener("click", () => {
+			const isOpen = navlinks.classList.toggle("active");
+
+			btn_hamburger.setAttribute("aria-expanded", isOpen);
+			btn_hamburger.textContent = isOpen ? "X" : "☰";
+		});
+	</script>
+	
 </body>
 </html>

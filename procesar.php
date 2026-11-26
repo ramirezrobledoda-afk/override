@@ -152,14 +152,16 @@ if ($accion === 'vender') {
             ':nombre'      => $nombre
         ]);
 
+        // Obtener el ID recién generado de la tabla venta
+        $idVenta = $pdo->lastInsertId();
+
         echo json_encode([
             'exito'   => true,
-            'mensaje' => '¡Solicitud enviada con éxito! Dirigete a una sucursal y tu producto sera revisado.'
+            'mensaje' => "¡Solicitud enviada con éxito! Tu ID de venta es: #" . $idVenta . ". Dirigete a una sucursal y revisaremos tu producto."
         ]);
     } catch (\PDOException $e) {
         echo json_encode(['exito' => false, 'mensaje' => 'Error al guardar la solicitud en la base de datos.']);
     }
-    exit;
 }
 
 // Si no llegó ninguna acción válida
