@@ -143,8 +143,13 @@ button:hover{
 	justify-content: space-between;
 	gap: 5px;
 	padding: 10px;
+	width: 100%;
 	min-width: 0; /*previene solapar*/
 	box-sizing: border-box;
+	overflow: hidden;
+	overflow-wrap: break-word;
+	word-break: break-word;
+	margin: 0;
 }
 
 .topfrontBox{
@@ -436,4 +441,30 @@ display: inline-block;
 .unselected:hover{
 	background-color: rgb(100,252,245);
 	color: blueviolet;
+}
+
+/* Compra y selección de artículos ---------------------------------------------------------------------------------------------------------------------------------*/
+.chk-label-card {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	box-sizing: border-box;
+	cursor: pointer;
+	padding: 8px 10px;
+	background-color: #e9d14c;
+	border-radius: 6px;
+	margin-top: 10px;
+	font-size: 0.9rem;
+}
+
+.barra-ir-pago {
+	background: none;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 18px auto;
+	padding: 0;
+	width: fit-content;
 }
